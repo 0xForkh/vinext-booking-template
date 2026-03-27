@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vinext-booking",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./worker/index.ts",
+  "preview_urls": true,
+  "assets": {
+    "not_found_handling": "none",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "BOOKING_DB",
+      "database_name": "vinext-booking-db",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "vars": {
+    "BUSINESS_NAME": "My Business",
+    "BUSINESS_EMAIL": "admin@example.com",
+    "BUSINESS_PHONE": "+1 234 567 8900",
+    "BUSINESS_ADDRESS": "123 Main St",
+    "BUSINESS_TIMEZONE": "America/New_York",
+    "ADMIN_PASSWORD": "changeme",
+    "SMTP_HOST": "",
+    "SMTP_PORT": "587",
+    "SMTP_USER": "",
+    "SMTP_PASS": "",
+    "FROM_EMAIL": "noreply@example.com"
+  }
+}

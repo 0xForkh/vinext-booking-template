@@ -1,0 +1,42 @@
+{
+  "name": "vinext-booking",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build",
+    "preview": "vinext preview",
+    "start": "vinext build && vinext preview",
+    "deploy": "vinext deploy",
+    "stop": "pm2 stop ecosystem.config.cjs",
+    "delete": "pm2 delete ecosystem.config.cjs",
+    "logs": "pm2 logs",
+    "db:migrate": "wrangler d1 execute BOOKING_DB --local --file=db/schema.sql",
+    "db:migrate:remote": "wrangler d1 execute BOOKING_DB --file=db/schema.sql",
+    "db:seed": "wrangler d1 execute BOOKING_DB --local --file=db/seed.sql",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.0",
+    "@vitejs/plugin-rsc": "^0.5.19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-server-dom-webpack": "^19.2.4",
+    "vite": "^8.0.0",
+    "vinext": "^0.0.35",
+    "@cloudflare/vite-plugin": "^1.0.0",
+    "wrangler": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.7.0",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "vitest": "^3.0.0",
+    "better-sqlite3": "^11.0.0",
+    "@types/better-sqlite3": "^7.6.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp", "workerd", "better-sqlite3"]
+  }
+}
